@@ -2,8 +2,11 @@ package gr.techpro.absence.entity;
 
 import gr.techpro.absence.enums.Semester;
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Entity
 @Table(name = "module", uniqueConstraints = {
@@ -79,6 +82,7 @@ public class Module {
     public int getAcademicYear() {
         return academicYear;
     }
+
     
 
     // setters
@@ -115,6 +119,35 @@ public class Module {
         return instructors;
         
     }
+
+    public void addSession(Session session) {
+        if (session != null) {
+            session.setModule(this);
+        }
+    }
+
+    public List<Session> getSessions() {
+        return Optional.ofNullable(getSessions()).orElse(List.of());
+    } 
+
+    public LocalDate getSessionDate(Session session) {
+        return session != null ? session.getSessionDate() : null;
+    }
+
+    public LocalDate getSessionDate() {
+        List<Session> sessions = getSessions();
+        return sessions.isEmpty() ? null : sessions.get(0).getSessionDate();
+    }
+
+    public LocalDate setSessionDate(Session session, LocalDate date) {
+        if (session != null) {
+            session.setSessionDate(date);
+        }
+        return date;
+    }
+
+    
+
 
 
 }

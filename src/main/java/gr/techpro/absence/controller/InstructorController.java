@@ -3,6 +3,7 @@ package gr.techpro.absence.controller;
 import gr.techpro.absence.dto.request.InstructorRequest;
 import gr.techpro.absence.dto.response.InstructorResponse;
 import gr.techpro.absence.service.InstructorService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/instructors")
+@Tag(name = "Instructor Management", description = "APIs for managing instructors")
 public class InstructorController {
 
     private final InstructorService instructorService;

@@ -4,6 +4,7 @@ import gr.techpro.absence.dto.request.ModuleRequest;
 import gr.techpro.absence.dto.response.ModuleResponse;
 import gr.techpro.absence.enums.ModuleInstructorRole;
 import gr.techpro.absence.service.ModuleService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/modules")
+@Tag(name = "Module Management", description = "APIs for managing modules")
 public class ModuleController {
 
     private final ModuleService moduleService;
@@ -47,9 +49,25 @@ public class ModuleController {
         return ResponseEntity.noContent().build();
     }
 
+    @PostMapping("/{id}/sessions")
+    public ResponseEntity<Void> addSessionToModule(@PathVariable Long id, @RequestParam String sessionDate) {
+        moduleService.addSessionToModule(id, sessionDate);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @GetMapping("/{id}/sessions")
+    public ResponseEntity<List<ModuleResponse>> getSessionsByModule1(@PathVariable Long id, @RequestParam String from, @RequestParam String to) {
+        return ResponseEntity.ok(moduleService.getSessionsByModule(id, from, to));
+    }
+
+    @GetMapping("/{id}/sessions/{from}/{to}")
+    public ResponseEntity<List<ModuleResponse>> getSessionsByModule(@PathVariable Long id, @PathVariable String from, @PathVariable String to) {
+        return ResponseEntity.ok(moduleService.getSessionsByModule(id, from, to));
+    }
+
     @PostMapping("/{moduleId}/instructors/{instructorId}")
     public ResponseEntity<Void> assignInstructorToModule(@PathVariable Long moduleId, @PathVariable Long instructorId, @RequestParam(required = false) ModuleInstructorRole role) {
         moduleService.assignInstructorToModule(moduleId, instructorId, role);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 }

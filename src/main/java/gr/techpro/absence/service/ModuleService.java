@@ -5,6 +5,7 @@ import gr.techpro.absence.dto.response.ModuleResponse;
 import gr.techpro.absence.entity.Instructor;
 import gr.techpro.absence.entity.Module;
 import gr.techpro.absence.entity.ModuleInstructor;
+import gr.techpro.absence.entity.Session;
 import gr.techpro.absence.enums.ModuleInstructorRole;
 import gr.techpro.absence.exception.ResourceNotFoundException;
 import gr.techpro.absence.mappers.ModuleMapper;
@@ -83,6 +84,28 @@ public class ModuleService {
         moduleInstructor.setRole(role != null ? role : ModuleInstructorRole.LEAD);
 
         moduleInstructorRepository.save(moduleInstructor);
+    }
+
+    
+    public List<ModuleResponse> getSessionsByModule(Long moduleId, String from, String to) {
+        Module module = getOrThrow(moduleId);
+        return module.getSessions().stream()
+                .filter(session -> !session.getSessionDate().isBefore(java.time.LocalDate.parse(from)) &&
+                        !session.getSessionDate().isAfter(java.time.LocalDate.parse(to)))
+                .map(session -> {
+                    ModuleResponse response = moduleMapper.toResponse(module);
+                    response.setSessionDate(session, session.getSessionDate());
+                    return response;
+                })
+                .collect(Collectors.toList());
+    }
+
+    public void addSessionToModule(Long moduleId, String sessionDate) {
+        Module module = getOrThrow(moduleId);
+        Session session = new Session();
+        session.setSessionDate(java.time.LocalDate.parse(sessionDate));
+        module.addSession(session);
+        moduleRepository.save(module);
     }
 
     

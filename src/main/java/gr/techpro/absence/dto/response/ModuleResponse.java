@@ -1,7 +1,10 @@
 package gr.techpro.absence.dto.response;
 
 import gr.techpro.absence.entity.Module;
+import gr.techpro.absence.entity.Session;
 import gr.techpro.absence.enums.Semester;
+
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class ModuleResponse {
@@ -43,6 +46,7 @@ public class ModuleResponse {
                 module.getCreatedAt()
         );
     }
+    
 
     public Long getId() {
         return id;
@@ -98,5 +102,12 @@ public class ModuleResponse {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public LocalDate setSessionDate(Session session, LocalDate date) {
+        if (session != null) {
+            session.setSessionDate(date);
+        }
+        return date;
     }
 }

@@ -4,6 +4,7 @@ import gr.techpro.absence.dto.request.AbsenceRequest;
 import gr.techpro.absence.dto.request.JustifyRequest;
 import gr.techpro.absence.dto.response.AbsenceResponse;
 import gr.techpro.absence.service.AbsenceService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/absences")
+@Tag(name = "Absence Management", description = "APIs for managing student absences")
 public class AbsenceController {
 
     private final AbsenceService absenceService;
