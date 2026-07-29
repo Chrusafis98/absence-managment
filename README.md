@@ -286,4 +286,5 @@ Possible enhancements include:
 - PDF or Excel export of reports
 - advanced analytics and charts
 #   a b s e n c e - m a n a g m e n t  
+ #   a b s e n c e - m a n a g m e n t  
  
